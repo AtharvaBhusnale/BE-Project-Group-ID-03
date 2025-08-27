@@ -1,0 +1,45 @@
+{
+  "symptom_groups": {
+    "headache_symptoms": {
+      "keywords": ["headache", "migraine", "pain", "ache"],
+      "severity_score": 1,
+      "imaging_reason": "to rule out underlying causes like structural issues when headaches are severe or persistent.",
+      "follow_up_questions": [
+        "Could you describe the pain (e.g., is it sharp or a dull ache)?",
+        "Is this a new type of headache for you, or has it changed in intensity?"
+      ],
+      "information": "Headaches should always be evaluated by a medical professional to determine the underlying cause."
+    },
+    "memory_symptoms": {
+      "keywords": ["memory", "forgetting", "concentration", "confused", "forget"],
+      "severity_score": 2,
+      "imaging_reason": "to assess brain structure and rule out causes of cognitive decline.",
+      "follow_up_questions": [
+        "Are you noticing it more with recent events or long-term memories?",
+        "Has anyone else, like family or friends, commented on these changes?"
+      ],
+      "information": "Changes in memory or concentration are important to discuss with a doctor."
+    },
+    "physical_sensation_symptoms": {
+      "keywords": ["numbness", "weakness", "tingling", "shaking", "tremor", "numb", "sharp pain"],
+      "severity_score": 3,
+      "imaging_reason": "to check for issues in the brain or spinal cord that could be affecting nerve pathways, such as inflammation or lesions.",
+      "follow_up_questions": [
+        "Is this located in a specific part of your body?",
+        "Is it constant, or does it come and go?"
+      ],
+      "information": "Any new or unexplained numbness or weakness should be discussed with a doctor promptly."
+    },
+    "seizure_symptoms": {
+      "keywords": ["seizure", "convulsion", "blackout", "sizeure"],
+      "severity_score": 3,
+      "imaging_reason": "to look for a structural cause in the brain, such as a tumor or scar tissue, that might be triggering seizures.",
+      "follow_up_questions": [
+        "Did someone witness it and can describe what happened?",
+        "Was there a loss of consciousness or awareness?"
+      ],
+      "information": "A seizure is a serious medical event. It is critical to see a doctor immediately."
+    }
+  },
+  "default_response": "I understand this is a concern for you. The most reliable way to get answers is by speaking directly with a healthcare provider."
+}
