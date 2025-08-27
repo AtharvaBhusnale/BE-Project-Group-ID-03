@@ -1,5 +1,12 @@
 import json
 from thefuzz import process
+import logging
+
+# --- New: Setup logging ---
+# This will create a file called 'unrecognized_inputs.log' in your project folder.
+logging.basicConfig(filename='unrecognized_inputs.log', 
+                    level=logging.INFO, 
+                    format='%(asctime)s - %(message)s')
 
 class SymptomCheckerBot:
     def __init__(self, knowledge_base_path):
@@ -17,11 +24,13 @@ class SymptomCheckerBot:
         """Initiates and runs a continuous chatbot conversation."""
         print("Hello! I am Synapse Helper, an AI assistant.")
         print("🛑 IMPORTANT: I am not a medical professional. This tool is for informational purposes only.")
+        # --- New: Add a notice about logging for transparency ---
+        print("To help improve my responses, unrecognized symptoms may be logged for developer review.")
         print("Please consult a doctor for any health concerns. You can say 'stop' at any time to end the conversation.\n")
         
         symptom_summary = []
         imaging_reasons = []
-        max_severity = 0 # Track the highest severity score
+        max_severity = 0
         
         while True:
             user_input = input("Please describe a symptom you are experiencing, or say 'stop' to finish: ").lower()
@@ -33,12 +42,10 @@ class SymptomCheckerBot:
             if summary_point:
                 symptom_summary.append(summary_point)
                 
-                # Update the maximum severity score
                 current_severity = symptom_data.get("severity_score", 0)
                 if current_severity > max_severity:
                     max_severity = current_severity
 
-                # Collect imaging reasons
                 if "imaging_reason" in symptom_data:
                     reason = symptom_data["imaging_reason"]
                     if reason not in imaging_reasons:
@@ -49,11 +56,12 @@ class SymptomCheckerBot:
         self.print_summary(symptom_summary, imaging_reasons, max_severity)
 
     def handle_input(self, text):
-        """Finds the best matching symptom using fuzzy matching."""
+        """Finds the best matching symptom using fuzzy matching and logs failures."""
         SIMILARITY_THRESHOLD = 80
         match = process.extractOne(text, self.all_keywords)
 
         if match and match[1] >= SIMILARITY_THRESHOLD:
+            # (This part is the same as before)
             found_keyword = match[0]
             found_symptom_key = self.keyword_map[found_keyword]
             symptom_data = self.knowledge['symptom_groups'][found_symptom_key]
@@ -72,11 +80,14 @@ class SymptomCheckerBot:
             
             return summary_point, symptom_data
         else:
+            # --- New: Log the unrecognized input ---
+            logging.info(f"Unrecognized input: '{text}'")
             print(f"\n🤖 {self.knowledge['default_response']}")
             return None, None
 
     def print_summary(self, summary_list, imaging_reasons, max_severity):
         """Prints the final summary and a tiered recommendation."""
+        # (This function is the same as before)
         print("\n======================= Conversation Summary =======================")
         if not summary_list:
             print("No specific symptoms were discussed.")
@@ -85,16 +96,15 @@ class SymptomCheckerBot:
             for item in summary_list:
                 print(f"- {item}")
         
-        # --- Final Recommendation Section ---
         print("\n*** Final Recommendation ***")
         if max_severity >= 3:
-            print("Based on the serious nature of the symptoms discussed (e.g., seizures, sudden weakness), it is strongly recommended that you contact a medical professional promptly.")
+            print("Based on the serious nature of the symptoms discussed, it is strongly recommended that you contact a medical professional promptly.")
             print("To properly diagnose such symptoms, doctors often require a detailed view of the brain, which is why an MRI is a very common and critical next step.")
         elif max_severity == 2:
             print("Given the symptoms described, it would be wise to schedule an appointment with your doctor soon to have a thorough evaluation.")
         elif max_severity == 1:
             print("For the symptoms discussed, consider bringing them up with your doctor at your next routine check-up for guidance.")
-        else: # No symptoms were matched
+        else:
             print("Please remember to always consult a healthcare professional for any medical concerns.")
 
         print("\nThank you for using Synapse Helper.")
